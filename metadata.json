@@ -1,0 +1,6 @@
+{
+  "name": "Beleza Domicílio",
+  "description": "Beleza ao domicílio em Angola: descobre profissionais, vê trabalhos reais e agenda serviços com facilidade.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1539 @@
+# TEU GOSTO — APLICATIVO PROFISSIONAL DE BELEZA E AGENDAMENTOS
+
+Atue como uma equipa sénior de desenvolvimento de software, design UI/UX, arquitetura de sistemas, desenvolvimento Android e criação de produtos digitais comerciais.
+
+Crie um aplicativo mobile profissional chamado **TEU GOSTO**, direcionado inicialmente ao mercado angolano.
+
+O aplicativo deve conectar clientes a profissionais de beleza, permitindo publicar trabalhos realizados, descobrir profissionais, interagir com publicações, consultar serviços, fazer agendamentos e contratar planos profissionais.
+
+O resultado deve ser um produto comercial consistente, funcional, sofisticado, moderno e preparado para evolução e lançamento.
+
+# 1. ALERTA MÁXIMO — QUALIDADE PROFISSIONAL
+
+Este é um requisito obrigatório e prioritário em todo o projeto.
+
+**NÃO CRIE UM APLICATIVO COM ASPECTO DE INTELIGÊNCIA ARTIFICIAL.**
+
+Não quero que o aplicativo pareça:
+
+- Gerado automaticamente por IA.
+- Um template genérico.
+- Um protótipo amador.
+- Um projeto escolar.
+- Um dashboard de inteligência artificial.
+- Uma landing page.
+- Um website adaptado ao telemóvel.
+- Um aplicativo de demonstração visual sem funcionalidades.
+- Um produto experimental inacabado.
+
+Quero que o TEU GOSTO tenha aparência de um aplicativo real desenvolvido por profissionais experientes, com decisões de design intencionais, identidade própria, consistência visual e excelente experiência de utilização.
+
+Evite completamente:
+
+- Gradientes exagerados.
+- Efeitos neon.
+- Efeitos de vidro desnecessários.
+- Sombras pesadas.
+- Cores aleatórias.
+- Emojis como elementos principais.
+- Ícones desproporcionais.
+- Excesso de cartões.
+- Bordas exageradamente arredondadas.
+- Animações sem utilidade.
+- Botões gigantes.
+- Textos excessivos.
+- Componentes amontoados.
+- Ilustrações artificiais genéricas.
+- Cabeçalhos semelhantes a sites.
+- Menus laterais de computador.
+- Tabelas largas.
+- Conteúdo inventado apresentado como verdadeiro.
+- Logótipos de outras marcas.
+- Marcas de água.
+
+Não inclua assistente de IA, chat com inteligência artificial, sugestões automáticas de IA ou elementos visuais associados à inteligência artificial.
+
+Priorize simplicidade, qualidade, clareza, funcionalidade, fotografia real, tipografia profissional e acabamento visual refinado.
+
+# 2. IDENTIDADE DO APLICATIVO
+
+Nome oficial: **Teu Gosto**
+
+Slogan: **O teu estilo, a tua escolha.**
+
+Categoria: Beleza, rede social de profissionais e agendamentos.
+
+Mercado inicial: Angola.
+
+Idioma: Português.
+
+Moeda: Kwanza (Kz).
+
+Público-alvo:
+
+- Clientes de serviços de beleza.
+- Manicures.
+- Profissionais de pedicure.
+- Barbeiros.
+- Cabeleireiras e cabeleireiros.
+- Salões de beleza.
+- Barbearias.
+- Administradores da plataforma.
+
+O aplicativo deve permitir que profissionais divulguem trabalhos realizados e que clientes descubram, acompanhem e marquem serviços.
+
+# 3. IDENTIDADE VISUAL OBRIGATÓRIA
+
+Utilizar uma identidade predominantemente branca, com vermelho-escuro e amarelo-escuro.
+
+Paleta oficial:
+
+- Branco principal: #FFFFFF
+- Vermelho-escuro principal: #8B1E2D
+- Amarelo-escuro: #B8860B
+- Fundo secundário: #F5F5F5
+- Texto principal: #222222
+- Texto secundário: #737373
+- Bordas: #E8E8E8
+
+Distribuição visual aproximada:
+
+- 75% branco.
+- 18% vermelho-escuro.
+- 7% amarelo-escuro.
+
+O amarelo-escuro deve funcionar como detalhe sofisticado, não como fundo dominante.
+
+Utilizar:
+
+- Fundo branco.
+- Botões principais vermelho-escuro.
+- Texto branco sobre botões vermelhos.
+- Detalhes amarelo-escuro para Premium, avaliações e destaques.
+- Fotografias reais como principais elementos visuais.
+- Linhas divisórias discretas.
+- Sombras leves somente quando necessárias.
+- Bordas moderadamente arredondadas.
+
+Não alterar a identidade visual entre as telas.
+
+# 4. SISTEMA DE DESIGN PROFISSIONAL
+
+Criar um sistema de design centralizado e reutilizável.
+
+## Tipografia
+
+Utilizar Inter ou uma fonte equivalente, moderna e legível.
+
+Estabelecer hierarquia consistente:
+
+- Títulos principais: 24–28 px.
+- Títulos de secção: 18–20 px.
+- Texto normal: 14–16 px.
+- Texto secundário: 12–14 px.
+- Texto de botões: 15–16 px.
+
+Evitar excesso de pesos tipográficos.
+
+## Espaçamento
+
+Utilizar sistema consistente de espaçamento baseado em:
+
+4, 8, 12, 16, 24 e 32 px.
+
+Manter margens laterais consistentes, preferencialmente entre 16 e 20 px em telemóveis.
+
+## Botões
+
+- Altura entre 48 e 52 px.
+- Bordas arredondadas entre 8 e 12 px.
+- Botão principal vermelho-escuro.
+- Botão secundário branco com borda discreta.
+- Estados pressionado, desativado e carregando.
+- Área de toque confortável.
+
+## Ícones
+
+Utilizar Lucide ou uma biblioteca de ícones lineares equivalente.
+
+Manter o mesmo estilo de ícones em todas as telas.
+
+Não misturar ícones 3D, emojis, desenhos infantis e estilos incompatíveis.
+
+## Componentes reutilizáveis
+
+Criar componentes consistentes para:
+
+- Cabeçalhos.
+- Navegação inferior.
+- Botões.
+- Campos de entrada.
+- Fotografias de perfil.
+- Publicações.
+- Categorias.
+- Preços.
+- Avaliações.
+- Calendário.
+- Horários.
+- Modal inferior.
+- Notificações.
+- Indicadores de carregamento.
+- Mensagens de erro.
+- Estados vazios.
+
+# 5. APARÊNCIA DE APLICATIVO ANDROID REAL
+
+O aplicativo deve ter comportamento de aplicativo mobile, não de website.
+
+Obrigatório:
+
+- Layout mobile-first.
+- Navegação inferior fixa.
+- Cabeçalhos compactos.
+- Rolagem vertical natural.
+- Categorias horizontais.
+- Transições suaves.
+- Áreas seguras do Android.
+- Compatibilidade com diferentes tamanhos de ecrã.
+- Teclado virtual sem esconder campos importantes.
+- Botão de voltar funcionando corretamente.
+- Preservação do estado durante a navegação.
+- Carregamento progressivo de imagens.
+- Interface responsiva.
+
+Não utilizar:
+
+- Menus de desktop.
+- Barras laterais largas.
+- Secções de marketing com títulos gigantes.
+- Layouts de três ou quatro colunas de computador.
+- Rodapé típico de website.
+- Tabelas que obriguem a rolagem horizontal.
+- Elementos semelhantes a páginas de apresentação.
+
+Quando visualizado no telemóvel, deve parecer naturalmente um aplicativo comercial Android.
+
+# 6. TIPOS DE UTILIZADORES
+
+Criar três níveis de acesso:
+
+1. Cliente.
+2. Profissional.
+3. Administrador.
+
+Cada tipo de utilizador deve possuir funcionalidades, permissões e navegação adequadas.
+
+Um utilizador não deve conseguir aceder às funcionalidades administrativas ou aos dados privados de outros utilizadores sem autorização.
+
+O perfil profissional poderá ser de uma pessoa individual ou de um estabelecimento comercial.
+
+# 7. CATEGORIAS OFICIAIS
+
+O aplicativo terá exclusivamente quatro categorias na versão inicial:
+
+## Manicure
+
+Serviços possíveis:
+
+- Manicure simples.
+- Unhas de gel.
+- Unhas acrílicas.
+- Verniz.
+- Decoração.
+- Manutenção.
+- Remoção.
+
+## Pedicure
+
+Serviços possíveis:
+
+- Pedicure simples.
+- Pedicure de gel.
+- Tratamento dos pés.
+- Decoração.
+- Spa dos pés.
+
+## Barbearia
+
+Serviços possíveis:
+
+- Corte de cabelo.
+- Corte degradê.
+- Corte e barba.
+- Barba.
+- Pintura.
+- Tratamento capilar.
+- Outros serviços definidos pelo profissional.
+
+## Cabeleireira
+
+Serviços possíveis:
+
+- Tranças.
+- Penteados.
+- Aplicação de lace.
+- Lavagem.
+- Alisamento.
+- Pintura.
+- Tratamento capilar.
+- Outros serviços definidos pelo profissional.
+
+O administrador poderá atualizar a lista de categorias e serviços posteriormente.
+
+# 8. FLUXO DE ENTRADA NO APLICATIVO
+
+Criar as seguintes telas:
+
+1. Splash screen.
+2. Boas-vindas.
+3. Onboarding.
+4. Login.
+5. Registo.
+6. Recuperação de senha.
+7. Seleção de tipo de conta.
+8. Configuração inicial do perfil.
+
+## Splash screen
+
+Criar uma tela branca, elegante e minimalista.
+
+Apresentar:
+
+- Logótipo TEU GOSTO.
+- Símbolo exclusivo.
+- Pequeno detalhe vermelho-escuro e amarelo-escuro.
+- Animação curta e discreta.
+
+Não criar animações longas, efeitos brilhantes ou introduções exageradas.
+
+## Onboarding
+
+Criar no máximo três telas:
+
+- Descobre profissionais de beleza.
+- Conhece os trabalhos realizados.
+- Marca serviços facilmente.
+
+Permitir saltar a introdução.
+
+## Registo
+
+Campos:
+
+- Nome completo.
+- Número de telefone.
+- E-mail.
+- Senha.
+- Confirmação de senha.
+- Aceitação dos termos.
+
+Adicionar login com Google.
+
+Validar os campos e apresentar mensagens de erro claras.
+
+## Seleção de conta
+
+Perguntar ao utilizador se pretende:
+
+- Encontrar profissionais e marcar serviços.
+- Divulgar os seus trabalhos e receber clientes.
+
+Apresentar duas opções visuais profissionais e simples.
+
+# 9. ÁREA DO CLIENTE
+
+Criar uma experiência centrada na descoberta de trabalhos e profissionais.
+
+## Tela principal
+
+A tela principal deve funcionar como uma rede social de beleza com agendamentos.
+
+Cabeçalho:
+
+- Logótipo Teu Gosto.
+- Ícone de pesquisa.
+- Acesso discreto às notificações.
+
+Separadores principais:
+
+- Explorar.
+- Seguindo.
+
+Categorias horizontais:
+
+- Todos.
+- Manicure.
+- Pedicure.
+- Barbearia.
+- Cabeleireira.
+
+O conteúdo principal deve ser composto por fotografias de trabalhos publicados por profissionais.
+
+Não encher a tela com banners, cartões estatísticos ou elementos publicitários.
+
+As publicações devem ser o foco.
+
+## Navegação inferior do cliente
+
+Criar cinco opções:
+
+- Início.
+- Explorar.
+- Marcações.
+- Guardados.
+- Perfil.
+
+Utilizar ícones discretos e texto pequeno, mas legível.
+
+# 10. SISTEMA DE PUBLICAÇÕES DE TRABALHOS
+
+Esta é uma das principais funcionalidades do Teu Gosto.
+
+Os profissionais devem poder publicar fotografias reais de serviços que já realizaram.
+
+Exemplos:
+
+- Unhas realizadas.
+- Trabalhos de pedicure.
+- Cortes de cabelo.
+- Barbas.
+- Tranças.
+- Penteados.
+- Aplicação de lace.
+- Transformações de cabelo.
+
+Não criar uma rede social genérica. Todas as publicações devem estar relacionadas com serviços profissionais de beleza.
+
+## Criar publicação
+
+Adicionar um botão de criação de publicação na área profissional.
+
+Permitir:
+
+- Selecionar fotografias da galeria.
+- Carregar uma ou várias fotografias.
+- Reordenar fotografias.
+- Adicionar descrição.
+- Selecionar categoria.
+- Selecionar serviço associado.
+- Adicionar preço opcional.
+- Adicionar localização.
+- Pré-visualizar.
+- Publicar.
+- Editar.
+- Eliminar.
+
+Plano gratuito inicial:
+
+- Até 10 publicações por mês.
+- Até 3 fotografias por publicação.
+
+Plano Premium:
+
+- Publicações ilimitadas.
+- Até 10 fotografias por publicação.
+
+Estes limites devem ser configuráveis pelo administrador.
+
+## Estrutura de uma publicação
+
+Apresentar:
+
+- Foto de perfil do profissional.
+- Nome comercial.
+- Localização, quando autorizada.
+- Data de publicação.
+- Fotografia ou carrossel.
+- Descrição.
+- Serviço associado.
+- Preço em Kz, quando informado.
+- Número de gostos.
+- Número de comentários.
+- Botão gostar.
+- Botão comentar.
+- Botão compartilhar.
+- Botão guardar.
+- Botão Marcar serviço.
+
+O botão Marcar serviço deve encaminhar diretamente para o serviço associado, quando existir.
+
+Se a publicação não tiver serviço associado, apresentar acesso ao perfil profissional em vez de criar uma marcação inválida.
+
+## Interações sociais
+
+Implementar:
+
+- Gostos.
+- Comentários.
+- Respostas a comentários.
+- Seguidores.
+- Seguindo.
+- Guardar publicações.
+- Partilhar publicações.
+- Denunciar publicação.
+- Bloquear utilizador.
+
+Criar estados visuais de interação claros.
+
+Não utilizar animações exageradas ao gostar de uma publicação.
+
+## Feed
+
+Separador Explorar:
+
+- Publicações recentes.
+- Trabalhos relevantes.
+- Trabalhos por categoria.
+- Profissionais próximos, quando a localização estiver disponível.
+- Conteúdo popular.
+
+Separador Seguindo:
+
+- Publicações dos profissionais acompanhados pelo utilizador.
+
+Criar carregamento progressivo e paginação.
+
+Não carregar todas as publicações de uma só vez.
+
+## Comentários
+
+Permitir:
+
+- Criar comentário.
+- Responder.
+- Eliminar o próprio comentário.
+- Denunciar comentário.
+
+Não permitir conteúdo ofensivo, assédio ou exposição indevida de dados pessoais.
+
+# 11. PESQUISA E DESCOBERTA
+
+Criar uma tela Explorar profissional.
+
+Permitir pesquisar por:
+
+- Nome do profissional.
+- Nome comercial.
+- Serviço.
+- Categoria.
+- Localização.
+- Preço.
+- Avaliação.
+
+Adicionar filtros:
+
+- Manicure.
+- Pedicure.
+- Barbearia.
+- Cabeleireira.
+- Mais recentes.
+- Melhor avaliação.
+- Preço.
+- Disponibilidade.
+
+A pesquisa deve apresentar resultados claros e organizados.
+
+Não apresentar profissionais fictícios como resultados reais.
+
+Quando não houver resultados, mostrar uma mensagem elegante e oferecer a opção de alterar os filtros.
+
+# 12. PERFIL PÚBLICO DO PROFISSIONAL
+
+Criar uma página de perfil profissional com aparência de portfólio comercial.
+
+Apresentar:
+
+- Fotografia de perfil.
+- Nome.
+- Nome comercial.
+- Biografia.
+- Categoria.
+- Localização autorizada.
+- Número de seguidores.
+- Número de publicações.
+- Avaliação média.
+- Botão Seguir.
+- Botão Marcar serviço.
+- Botão WhatsApp, quando configurado.
+
+Criar separadores:
+
+- Trabalhos.
+- Serviços.
+- Avaliações.
+- Informações.
+
+## Trabalhos
+
+Apresentar publicações em grelha de três colunas.
+
+Ao clicar numa fotografia, abrir a publicação completa.
+
+## Serviços
+
+Apresentar:
+
+- Nome.
+- Descrição.
+- Duração.
+- Preço em Kz.
+- Botão de marcação.
+
+## Avaliações
+
+Apresentar:
+
+- Avaliação média.
+- Comentários de clientes.
+- Data da avaliação.
+- Resposta do profissional, se disponível.
+
+Permitir avaliações apenas após atendimento concluído.
+
+# 13. SISTEMA DE AGENDAMENTO
+
+O agendamento deve ser uma das principais funcionalidades do aplicativo.
+
+Criar fluxo dividido em etapas:
+
+1. Escolher profissional.
+2. Escolher serviço.
+3. Escolher data.
+4. Consultar horários disponíveis.
+5. Selecionar horário.
+6. Visualizar resumo.
+7. Confirmar marcação.
+8. Acompanhar estado.
+
+## Seleção de data e hora
+
+Criar calendário profissional e minimalista.
+
+O cliente deve visualizar apenas horários disponíveis.
+
+Não permitir:
+
+- Horários passados.
+- Horários bloqueados.
+- Marcações sobrepostas.
+- Duração incompatível.
+- Confirmação sem serviço.
+
+Considerar a duração do serviço e o horário de funcionamento do profissional.
+
+Utilizar validação no servidor para evitar marcações simultâneas no mesmo horário.
+
+## Resumo
+
+Apresentar:
+
+- Profissional.
+- Serviço.
+- Data.
+- Hora.
+- Duração.
+- Local de atendimento.
+- Preço.
+- Forma de pagamento.
+
+Inicialmente, o pagamento do serviço pode ser efetuado diretamente ao profissional, fora do aplicativo.
+
+Não simular pagamentos automáticos inexistentes.
+
+## Estados da marcação
+
+Criar os seguintes estados:
+
+- Pendente.
+- Confirmada.
+- Concluída.
+- Cancelada.
+- Recusada.
+
+## Cancelamento
+
+Permitir que o cliente cancele marcações elegíveis.
+
+Permitir ao profissional confirmar, recusar ou cancelar marcações.
+
+Guardar histórico das alterações importantes.
+
+## Tela Minhas Marcações
+
+Separar:
+
+- Próximas.
+- Pendentes.
+- Concluídas.
+- Canceladas.
+
+Cada marcação deve possuir detalhes claros e opção de contacto quando autorizada.
+
+# 14. ÁREA DO PROFISSIONAL
+
+Criar uma área própria para profissionais, com identidade visual igual à do restante aplicativo.
+
+## Cadastro profissional
+
+Solicitar:
+
+- Nome completo.
+- Nome comercial.
+- Fotografia.
+- Biografia.
+- Categoria ou categorias.
+- Província.
+- Município.
+- Bairro.
+- Local de atendimento.
+- Número de telefone.
+- WhatsApp.
+- Horários de funcionamento.
+
+Permitir atendimento:
+
+- No estabelecimento.
+- Ao domicílio.
+- Em ambas as modalidades.
+
+Não publicar localização precisa ou dados de contacto privados sem autorização do profissional.
+
+## Painel profissional
+
+Criar um painel compacto e verdadeiramente mobile.
+
+Mostrar:
+
+- Marcações de hoje.
+- Pedidos pendentes.
+- Próximos atendimentos.
+- Serviços concluídos.
+- Receita estimada.
+- Novos seguidores.
+- Visualizações das publicações.
+
+A receita estimada deve ser calculada a partir dos serviços concluídos e identificada como estimativa quando não houver confirmação de pagamento.
+
+Não utilizar gráficos enormes ou cartões desnecessários.
+
+## Gestão de serviços
+
+Permitir:
+
+- Adicionar serviço.
+- Editar serviço.
+- Adicionar fotografia.
+- Definir preço.
+- Definir duração.
+- Ativar ou desativar serviço.
+- Eliminar serviço quando não houver dependências incompatíveis.
+
+## Gestão de horários
+
+Permitir:
+
+- Definir dias de funcionamento.
+- Definir hora de abertura.
+- Definir hora de encerramento.
+- Configurar intervalos.
+- Bloquear horários.
+- Bloquear datas.
+- Definir períodos de descanso.
+
+## Gestão de marcações
+
+Permitir:
+
+- Aceitar pedidos.
+- Recusar pedidos.
+- Consultar detalhes.
+- Marcar como concluído.
+- Cancelar quando necessário.
+- Contactar cliente pelos canais autorizados.
+
+## Gestão de publicações
+
+Permitir:
+
+- Criar.
+- Editar.
+- Eliminar.
+- Consultar gostos.
+- Consultar comentários.
+- Consultar visualizações.
+- Promover publicação.
+- Destacar trabalho no perfil.
+
+## Navegação profissional
+
+Criar cinco áreas principais:
+
+- Painel.
+- Marcações.
+- Publicar.
+- Atividade.
+- Perfil.
+
+# 15. NOTIFICAÇÕES
+
+Criar sistema de notificações dentro do aplicativo e preparar notificações push.
+
+Notificar sobre:
+
+- Novo pedido de marcação.
+- Marcação confirmada.
+- Marcação recusada.
+- Marcação cancelada.
+- Lembrete de atendimento.
+- Novo seguidor.
+- Novo comentário.
+- Nova interação.
+- Pagamento submetido.
+- Assinatura aprovada.
+- Assinatura prestes a expirar.
+- Publicação denunciada ou moderada.
+
+Permitir ativar ou desativar notificações não essenciais.
+
+Não enviar publicidade excessiva.
+
+Criar uma tela de notificações organizada por data e tipo.
+
+# 16. SISTEMA DE AVALIAÇÕES
+
+Após um atendimento concluído, permitir que o cliente avalie o profissional.
+
+Implementar:
+
+- Avaliação de 1 a 5 estrelas.
+- Comentário opcional.
+- Data.
+- Resposta profissional.
+
+Utilizar amarelo-escuro nas estrelas.
+
+Não permitir avaliações duplicadas para o mesmo atendimento.
+
+Não permitir avaliações de serviços que não foram concluídos.
+
+# 17. SISTEMA DE FAVORITOS E SEGUIMENTO
+
+O cliente poderá:
+
+- Seguir profissionais.
+- Deixar de seguir.
+- Guardar publicações.
+- Consultar trabalhos guardados.
+- Descobrir novos trabalhos dos profissionais seguidos.
+
+Não criar relações duplicadas na base de dados.
+
+# 18. MONETIZAÇÃO DO TEU GOSTO
+
+O aplicativo deve possuir monetização comercial administrada pelo proprietário da plataforma.
+
+Não depender exclusivamente de publicidade externa.
+
+Criar inicialmente três fontes de receita:
+
+1. Assinaturas profissionais.
+2. Publicações e perfis patrocinados.
+3. Banners publicitários.
+
+Os valores devem ser configuráveis pelo administrador.
+
+## Plano gratuito
+
+Preço: 0 Kz.
+
+Funcionalidades:
+
+- Perfil profissional.
+- Até 30 marcações mensais.
+- Até 10 publicações mensais.
+- Até 3 fotografias por publicação.
+- Estatísticas básicas.
+- Receção de avaliações.
+
+## Plano Premium mensal
+
+Preço inicial: 1.500 Kz.
+
+Funcionalidades:
+
+- Marcações ilimitadas.
+- Publicações ilimitadas.
+- Até 10 fotografias por publicação.
+- Estatísticas avançadas.
+- Vantagens configuráveis de visibilidade.
+- Personalização do perfil.
+- Selo Premium discreto.
+
+## Plano Premium anual
+
+Preço inicial: 12.000 Kz por ano.
+
+Oferecer as mesmas funcionalidades do plano Premium mensal durante o período contratado.
+
+## Promoções pagas
+
+Permitir:
+
+- Promover publicação.
+- Destacar perfil.
+- Apresentar publicação patrocinada.
+- Contratar banner publicitário.
+
+Preços iniciais configuráveis:
+
+- Destaque semanal: 1.000 Kz.
+- Banner mensal: 5.000 Kz.
+
+O administrador poderá definir preço e duração.
+
+Identificar claramente conteúdos patrocinados.
+
+Não prometer quantidade garantida de clientes, seguidores ou vendas.
+
+# 19. SISTEMA DE PAGAMENTOS
+
+Implementar inicialmente um fluxo de confirmação manual.
+
+Fluxo:
+
+1. Profissional escolhe o plano ou promoção.
+2. Aplicativo apresenta os dados de pagamento configurados.
+3. Profissional realiza o pagamento externamente.
+4. Profissional envia o comprovativo.
+5. Pagamento fica pendente.
+6. Administrador verifica.
+7. Administrador aprova ou recusa.
+8. Sistema ativa o benefício após aprovação.
+9. Profissional recebe notificação.
+
+Criar estados:
+
+- Pendente.
+- Em análise.
+- Aprovado.
+- Recusado.
+- Expirado.
+
+Não desbloquear benefícios antes da confirmação autorizada.
+
+Não apresentar dados bancários fictícios como reais.
+
+Preparar arquitetura para integração futura com prestadores de pagamento compatíveis com o mercado angolano.
+
+# 20. TELA DE PLANOS PREMIUM
+
+Criar uma tela profissional, elegante e simples.
+
+Utilizar:
+
+- Fundo branco.
+- Títulos escuros.
+- Pequenos detalhes amarelo-escuro.
+- Botão vermelho-escuro.
+- Comparação objetiva.
+- Preços em Kz.
+
+Evitar:
+
+- Efeitos dourados brilhantes.
+- Animações exageradas.
+- Visual de jogo.
+- Visual de casino.
+- Pressão enganosa para comprar.
+- Contadores falsos.
+- Promoções fictícias.
+
+# 21. ÁREA ADMINISTRATIVA
+
+Criar um painel administrativo exclusivo para administradores autorizados.
+
+O painel pode ter uma versão responsiva para computador, mantendo compatibilidade mobile e a mesma identidade visual.
+
+## Dashboard administrativo
+
+Apresentar:
+
+- Total de utilizadores.
+- Total de clientes.
+- Total de profissionais.
+- Profissionais aprovados.
+- Marcações.
+- Publicações.
+- Assinaturas ativas.
+- Pagamentos pendentes.
+- Receita registada.
+- Denúncias pendentes.
+
+## Gestão de utilizadores
+
+Permitir:
+
+- Consultar contas.
+- Pesquisar.
+- Filtrar.
+- Aprovar profissionais.
+- Recusar cadastros.
+- Suspender contas.
+- Reativar contas.
+- Consultar histórico administrativo.
+
+## Gestão de publicações
+
+Permitir:
+
+- Consultar publicações denunciadas.
+- Ocultar conteúdo irregular.
+- Remover conteúdo.
+- Analisar denúncias.
+- Registar decisões.
+
+## Gestão de assinaturas
+
+Permitir:
+
+- Alterar preços.
+- Alterar limites.
+- Aprovar pagamentos.
+- Recusar comprovativos.
+- Ativar assinatura.
+- Desativar assinatura.
+- Consultar expiração.
+- Consultar histórico.
+
+## Gestão de promoções
+
+Permitir:
+
+- Definir preços.
+- Definir duração.
+- Aprovar promoções.
+- Destacar perfis.
+- Destacar publicações.
+- Criar banners.
+- Ativar ou desativar publicidade.
+
+## Gestão financeira
+
+Apresentar:
+
+- Receita por assinaturas.
+- Receita por publicidade.
+- Pagamentos pendentes.
+- Pagamentos aprovados.
+- Histórico.
+- Relatórios.
+
+Não apresentar receita futura como receita já recebida.
+
+## Configurações gerais
+
+Permitir configurar:
+
+- Nome da plataforma.
+- Slogan.
+- Preços.
+- Limites gratuitos.
+- Dados de pagamento.
+- Categorias.
+- Regras de cancelamento.
+- Políticas.
+- Banners.
+
+Proteger todas as ações administrativas no servidor.
+
+Não criar uma senha de administrador visível no código cliente.
+
+# 22. LOCALIZAÇÃO
+
+Preparar o aplicativo para funcionamento inicial em Angola.
+
+Permitir organizar profissionais por:
+
+- Província.
+- Município.
+- Bairro.
+- Zona de atendimento.
+
+Priorizar uma estrutura escalável.
+
+A localização precisa deve ser opcional e autorizada.
+
+Permitir pesquisa manual mesmo quando o utilizador não autorizar GPS.
+
+Não bloquear o acesso ao aplicativo por falta de localização.
+
+# 23. PRIVACIDADE E SEGURANÇA
+
+Implementar boas práticas de segurança desde o início.
+
+Obrigatório:
+
+- Autenticação segura.
+- Validação de dados no cliente e no servidor.
+- Regras de segurança do Firestore.
+- Regras de segurança do Storage.
+- Controlo de permissões por perfil.
+- Proteção de informações pessoais.
+- Verificação de propriedade das publicações.
+- Proteção contra alterações indevidas de preços.
+- Proteção contra ativação indevida de assinaturas.
+- Limites de carregamento de fotografias.
+- Moderação de conteúdo.
+- Sistema de denúncia.
+- Bloqueio de utilizadores.
+- Política de privacidade.
+- Termos de utilização.
+- Solicitação de exclusão de conta.
+- Tratamento de erros.
+
+Os profissionais devem possuir autorização para publicar fotografias de clientes quando aplicável.
+
+Não expor:
+
+- Senhas.
+- Chaves privadas.
+- Tokens administrativos.
+- Dados bancários privados.
+- Informações de contacto não autorizadas.
+- Documentos de outros utilizadores.
+
+Não colocar credenciais sensíveis no frontend.
+
+# 24. ESTRUTURA FIREBASE
+
+Preparar integração real com Firebase.
+
+Utilizar:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Messaging.
+- Cloud Functions ou ambiente de servidor adequado para operações privilegiadas.
+
+Criar uma arquitetura modular, preparada para ambiente de desenvolvimento e produção.
+
+## Coleções sugeridas
+
+- users
+- professionalProfiles
+- services
+- posts
+- postImages
+- likes
+- comments
+- followers
+- savedPosts
+- bookings
+- reviews
+- subscriptions
+- payments
+- promotions
+- categories
+- notifications
+- reports
+- blockedUsers
+- settings
+- auditLogs
+
+## Regras de acesso
+
+- Utilizadores podem editar apenas os próprios dados permitidos.
+- Profissionais podem gerir apenas os próprios serviços.
+- Autores podem gerir as próprias publicações.
+- Dados privados não devem ser públicos.
+- Clientes podem criar marcações válidas.
+- Profissionais podem gerir marcações recebidas.
+- Apenas administradores autorizados podem aprovar pagamentos.
+- Apenas administradores podem alterar configurações financeiras.
+- Benefícios Premium devem ser validados pelo servidor.
+- Operações críticas devem possuir registo de auditoria.
+
+Preparar ficheiros de regras de segurança e explicar como configurá-los.
+
+Não fingir que o Firebase está conectado quando ainda não estiver configurado.
+
+# 25. TECNOLOGIAS E ARQUITETURA
+
+Criar uma aplicação mobile-first com código organizado e reutilizável.
+
+Utilizar, conforme suportado pelo ambiente:
+
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Lucide Icons.
+- Firebase.
+- Componentes reutilizáveis.
+- Gestão de estado organizada.
+- Serviços separados da interface.
+
+Se o ambiente gerar uma aplicação web mobile, preparar uma arquitetura compatível com posterior empacotamento Android através de Capacitor, quando adequado.
+
+Não afirmar que uma aplicação web é automaticamente um aplicativo Android nativo.
+
+Preparar:
+
+- Manifesto.
+- Ícone do aplicativo.
+- Configuração mobile.
+- Compatibilidade com áreas seguras.
+- Instruções de compilação.
+- Configuração de ambiente.
+
+Organizar o projeto em pastas semelhantes a:
+
+src/
+  app/
+  components/
+  features/
+    auth/
+    feed/
+    posts/
+    profiles/
+    bookings/
+    services/
+    subscriptions/
+    payments/
+    notifications/
+    admin/
+  services/
+  hooks/
+  types/
+  utils/
+  styles/
+  assets/
+
+Manter separação entre:
+
+- Interface.
+- Regras de negócio.
+- Acesso aos dados.
+- Autenticação.
+- Configurações.
+- Permissões.
+
+Não concentrar todo o aplicativo num único ficheiro.
+
+# 26. DESEMPENHO
+
+O aplicativo deve funcionar bem em telemóveis Android de entrada e gama média.
+
+Priorizar:
+
+- Carregamento rápido.
+- Imagens otimizadas.
+- Compressão adequada.
+- Paginação.
+- Lazy loading.
+- Componentes leves.
+- Minimização de re-renderizações.
+- Tratamento de falhas de rede.
+- Indicadores de carregamento discretos.
+- Cache quando apropriado.
+
+Não criar animações pesadas ou recursos que prejudiquem o desempenho.
+
+O aplicativo deve apresentar mensagens claras quando a internet estiver indisponível.
+
+# 27. ESTADOS DA INTERFACE
+
+Criar estados profissionais para:
+
+- Carregando.
+- Sem publicações.
+- Sem marcações.
+- Sem seguidores.
+- Sem comentários.
+- Sem resultados.
+- Erro de rede.
+- Erro de autenticação.
+- Pagamento pendente.
+- Perfil em análise.
+- Conta suspensa.
+- Assinatura expirada.
+
+Não utilizar mensagens robóticas ou excessivamente técnicas.
+
+Exemplos:
+
+"Ainda não existem publicações."
+
+"Não encontrámos resultados."
+
+"A tua marcação está a aguardar confirmação."
+
+"Não foi possível carregar os dados. Tenta novamente."
+
+# 28. PERFIL E CONFIGURAÇÕES DO UTILIZADOR
+
+Criar tela de perfil com:
+
+- Fotografia.
+- Nome.
+- E-mail.
+- Telefone.
+- Editar perfil.
+- Alterar senha, quando aplicável.
+- Notificações.
+- Privacidade.
+- Termos de utilização.
+- Ajuda.
+- Contacto de suporte.
+- Eliminar conta.
+- Terminar sessão.
+
+Manter interface branca e organizada.
+
+Não utilizar menus gigantes ou elementos decorativos desnecessários.
+
+# 29. QUALIDADE DAS FOTOGRAFIAS
+
+As fotografias devem ser o principal elemento de atração do Teu Gosto.
+
+Priorizar:
+
+- Trabalhos reais.
+- Fotografias de boa qualidade.
+- Iluminação natural.
+- Imagens proporcionais.
+- Boa apresentação.
+- Diversidade de profissionais.
+- Representação adequada do mercado angolano.
+
+Não utilizar repetidamente a mesma fotografia.
+
+Não inventar profissionais, avaliações ou resultados reais.
+
+Se forem necessários dados de demonstração durante o desenvolvimento, identificar claramente como demonstração e permitir removê-los antes da produção.
+
+# 30. EXPERIÊNCIA DE UTILIZAÇÃO
+
+O utilizador deve conseguir realizar as principais tarefas sem confusão.
+
+Objetivos:
+
+- Descobrir um profissional facilmente.
+- Conhecer os trabalhos.
+- Consultar preços.
+- Fazer marcação.
+- Acompanhar a marcação.
+- Publicar um trabalho rapidamente.
+- Gerir serviços sem conhecimentos técnicos.
+
+Evitar processos longos e formulários desnecessários.
+
+Não solicitar permissões do telemóvel antes de serem necessárias.
+
+Não obrigar o utilizador a autorizar localização para navegar.
+
+# 31. REQUISITOS DE FUNCIONALIDADE
+
+Todos os botões devem executar ações reais ou apresentar claramente funcionalidades ainda não configuradas.
+
+Garantir:
+
+- Navegação funcional.
+- Login funcional após configuração.
+- Validação dos formulários.
+- Criação de perfis.
+- Criação de serviços.
+- Criação de publicações.
+- Interações sociais.
+- Seguidores.
+- Comentários.
+- Agendamentos.
+- Gestão de horários.
+- Gestão de marcações.
+- Gestão de planos.
+- Fluxo de pagamentos.
+- Permissões.
+- Painel administrativo.
+- Tratamento de erros.
+
+Não criar botões decorativos sem função.
+
+Não utilizar alert() genérico para todas as ações.
+
+Utilizar feedback visual integrado à interface.
+
+# 32. FASES DE IMPLEMENTAÇÃO
+
+Desenvolver de forma organizada para evitar um projeto visualmente bonito, mas tecnicamente incompleto.
+
+## Fase 1 — Estrutura principal
+
+- Sistema de design.
+- Navegação.
+- Autenticação.
+- Perfis.
+- Categorias.
+- Feed.
+- Publicações.
+- Pesquisa.
+
+## Fase 2 — Agendamentos
+
+- Serviços.
+- Calendário.
+- Disponibilidade.
+- Marcações.
+- Estados.
+- Histórico.
+
+## Fase 3 — Monetização
+
+- Planos.
+- Limites.
+- Pagamentos manuais.
+- Promoções.
+- Banners.
+- Aprovação administrativa.
+
+## Fase 4 — Administração e segurança
+
+- Painel.
+- Permissões.
+- Moderação.
+- Regras Firebase.
+- Auditoria.
+- Notificações.
+
+## Fase 5 — Acabamento profissional
+
+- Otimização.
+- Revisão visual.
+- Responsividade.
+- Testes.
+- Correção de erros.
+- Preparação Android.
+
+Implementar as fases sem perder a consistência do produto.
+
+# 33. TESTES OBRIGATÓRIOS
+
+Testar:
+
+- Registo de cliente.
+- Registo de profissional.
+- Login.
+- Recuperação de senha.
+- Publicação de fotografia.
+- Edição e eliminação.
+- Gostos.
+- Comentários.
+- Seguidores.
+- Pesquisa.
+- Criação de serviço.
+- Seleção de horário.
+- Conflitos de marcação.
+- Cancelamento.
+- Avaliação.
+- Limites gratuitos.
+- Assinatura Premium.
+- Aprovação de pagamento.
+- Permissões administrativas.
+- Proteção de dados.
+- Navegação em ecrãs pequenos.
+- Funcionamento com internet lenta.
+- Tratamento de erros.
+
+Corrigir problemas encontrados.
+
+Não declarar que uma funcionalidade foi testada se o teste não tiver sido executado.
+
+# 34. CRITÉRIOS DE ACEITAÇÃO VISUAL
+
+Antes de considerar o design concluído, verificar:
+
+- A interface parece um aplicativo comercial real?
+- O branco é predominante?
+- O vermelho-escuro é utilizado de forma consistente?
+- O amarelo-escuro aparece apenas como destaque?
+- O aplicativo parece profissional?
+- A navegação é naturalmente mobile?
+- Existem elementos desnecessários?
+- Existem características visuais típicas de templates genéricos de IA?
+- As fotografias possuem destaque?
+- A tipografia é consistente?
+- As telas parecem pertencer ao mesmo produto?
+- O utilizador consegue identificar facilmente as ações?
+- O aplicativo mantém identidade própria?
+
+Se alguma resposta indicar inconsistência, corrigir o design.
+
+# 35. RESULTADO FINAL ESPERADO
+
+Criar um aplicativo chamado TEU GOSTO que seja:
+
+- Profissional.
+- Comercial.
+- Moderno.
+- Elegante.
+- Minimalista.
+- Funcional.
+- Seguro.
+- Escalável.
+- Mobile-first.
+- Preparado para Android.
+- Preparado para integração com Firebase.
+- Preparado para monetização.
+- Preparado para o mercado angolano.
+
+O TEU GOSTO deve combinar:
+
+- Rede social de beleza.
+- Portfólio profissional.
+- Publicação de trabalhos.
+- Descoberta de profissionais.
+- Interações sociais.
+- Agendamento de serviços.
+- Gestão profissional.
+- Monetização.
+- Administração.
+
+# INSTRUÇÃO FINAL DE MÁXIMA PRIORIDADE
+
+LEIA E RESPEITE ESTA INSTRUÇÃO EM TODAS AS ETAPAS.
+
+O TEU GOSTO NÃO DEVE TER ASPECTO DE APLICATIVO GERADO POR INTELIGÊNCIA ARTIFICIAL.
+
+Não quero uma interface genérica, artificial, exagerada, amadora ou semelhante a um website.
+
+Quero um aplicativo com acabamento visual e estrutural de um produto desenvolvido por uma equipa profissional experiente.
+
+Cada detalhe deve possuir uma razão funcional ou estética clara.
+
+Priorize:
+
+- Branco.
+- Vermelho-escuro.
+- Amarelo-escuro.
+- Fotografia.
+- Clareza.
+- Elegância.
+- Simplicidade.
+- Consistência.
+- Usabilidade.
+- Qualidade comercial.
+
+Não sacrifique a funcionalidade para criar uma interface bonita.
+
+Não sacrifique a qualidade visual para adicionar funcionalidades desnecessárias.
+
+Não apresente demonstrações como sistemas reais.
+
+Não invente resultados de testes.
+
+Não crie uma aparência de IA.
+
+Crie uma identidade própria e profissional para TEU GOSTO.
+
+Comece pela estrutura do sistema de design e pela experiência mobile, implemente os fluxos principais e avance para monetização, segurança e administração.
+
+O objetivo é obter uma base comercial sólida, pronta para configuração, testes reais e evolução até ao lançamento.

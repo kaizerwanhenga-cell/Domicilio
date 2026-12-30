@@ -1,0 +1,635 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        ('email' in request.auth.token &&
+          'email_verified' in request.auth.token &&
+          request.auth.token.email == 'kaizerwanhenga@gmail.com' &&
+          request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidTimestamp(val) {
+      return val is timestamp && val <= request.time;
+    }
+
+    function isValidCategory(val) {
+      return val in ['MANICURE', 'PEDICURE', 'BARBEARIA', 'CABELEIREIRA'];
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptionalInt(data, key, minVal, maxVal) {
+      return !(key in data) || (data[key] is int && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    function isOptionalBool(data, key) {
+      return !(key in data) || data[key] is bool;
+    }
+
+    function isBoundedStringList(val, maxLen) {
+      return val is list && val.size() <= maxLen && (val.size() == 0 || val[0] is string);
+    }
+
+    // --- VALIDATION HELPERS ---
+    function isValidUserAccount(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80 &&
+        data.role in ['client', 'professional'] &&
+        data.status in ['active', 'suspended'] &&
+        isOptionalString(data, 'email', 120) &&
+        isOptionalString(data, 'phone', 30) &&
+        isOptionalString(data, 'photoUrl', 1024) &&
+        isOptionalString(data, 'province', 60) &&
+        isOptionalString(data, 'municipality', 60) &&
+        isOptionalString(data, 'neighborhood', 80) &&
+        isOptionalBool(data, 'notificationsEnabled') &&
+        isOptionalBool(data, 'acceptedTerms') &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidProfessionalProfile(data) {
+      return data.ownerId is string && data.ownerId.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80 &&
+        data.businessName is string && data.businessName.size() >= 2 && data.businessName.size() <= 80 &&
+        isBoundedStringList(data.categories, 4) && data.categories.size() >= 1 &&
+        data.province is string && data.province.size() >= 2 && data.province.size() <= 60 &&
+        data.serviceMode in ['salon', 'home', 'both'] &&
+        data.approvalStatus in ['pending', 'approved', 'rejected', 'suspended'] &&
+        isOptionalString(data, 'bio', 400) &&
+        isOptionalString(data, 'photoUrl', 1024) &&
+        isOptionalString(data, 'coverUrl', 1024) &&
+        isOptionalString(data, 'municipality', 60) &&
+        isOptionalString(data, 'neighborhood', 80) &&
+        isOptionalString(data, 'addressLabel', 160) &&
+        isOptionalString(data, 'whatsappNumber', 30) &&
+        isOptionalBool(data, 'showContact') &&
+        (!( 'workDays' in data ) || isBoundedStringList(data.workDays, 7)) &&
+        isOptionalString(data, 'openTime', 10) &&
+        isOptionalString(data, 'closeTime', 10) &&
+        isOptionalString(data, 'breakStart', 10) &&
+        isOptionalString(data, 'breakEnd', 10) &&
+        (!( 'blockedDates' in data ) || isBoundedStringList(data.blockedDates, 60)) &&
+        isOptionalBool(data, 'premiumActive') &&
+        isOptionalBool(data, 'featuredActive') &&
+        isOptionalInt(data, 'followerCount', 0, 10000000) &&
+        isOptionalInt(data, 'postCount', 0, 1000000) &&
+        (!( 'ratingAvg' in data ) || (data.ratingAvg is number && data.ratingAvg >= 0 && data.ratingAvg <= 5)) &&
+        isOptionalInt(data, 'ratingCount', 0, 1000000) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBeautyService(data) {
+      return data.ownerId is string && data.ownerId.size() <= 128 &&
+        isValidCategory(data.category) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        isOptionalString(data, 'description', 300) &&
+        data.priceKz is int && data.priceKz >= 0 && data.priceKz <= 100000000 &&
+        data.durationMinutes is int && data.durationMinutes >= 10 && data.durationMinutes <= 600 &&
+        isOptionalString(data, 'photoUrl', 1024) &&
+        data.active is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWorkPost(data) {
+      return data.authorId is string && data.authorId.size() <= 128 &&
+        data.businessName is string && data.businessName.size() >= 2 && data.businessName.size() <= 80 &&
+        isValidCategory(data.category) &&
+        data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 1000 &&
+        isBoundedStringList(data.imageUrls, 10) && data.imageUrls.size() >= 1 &&
+        data.visibility in ['public', 'hidden', 'removed'] &&
+        isOptionalString(data, 'authorPhotoUrl', 1024) &&
+        isOptionalString(data, 'locationLabel', 120) &&
+        isOptionalString(data, 'serviceId', 128) &&
+        isOptionalString(data, 'serviceName', 80) &&
+        isOptionalInt(data, 'priceKz', 0, 100000000) &&
+        isOptionalBool(data, 'sponsored') &&
+        isOptionalBool(data, 'highlighted') &&
+        isOptionalInt(data, 'likeCount', 0, 10000000) &&
+        isOptionalInt(data, 'commentCount', 0, 10000000) &&
+        isOptionalInt(data, 'viewCount', 0, 100000000) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPostComment(data) {
+      return data.authorId is string && data.authorId.size() <= 128 &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+        isOptionalString(data, 'authorPhotoUrl', 1024) &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 500 &&
+        isOptionalString(data, 'replyToId', 128) &&
+        data.status in ['visible', 'hidden'] &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidBooking(data) {
+      return data.clientId is string && data.clientId.size() <= 128 &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 80 &&
+        data.proId is string && data.proId.size() <= 128 &&
+        data.proBusinessName is string && data.proBusinessName.size() >= 1 && data.proBusinessName.size() <= 80 &&
+        data.participantUids is list && data.participantUids.size() == 2 &&
+        data.serviceId is string && data.serviceId.size() >= 1 && data.serviceId.size() <= 128 &&
+        data.serviceName is string && data.serviceName.size() >= 1 && data.serviceName.size() <= 80 &&
+        isValidCategory(data.category) &&
+        data.priceKz is int && data.priceKz >= 0 && data.priceKz <= 100000000 &&
+        data.durationMinutes is int && data.durationMinutes >= 10 && data.durationMinutes <= 600 &&
+        data.dateKey is string && data.dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.timeSlot is string && data.timeSlot.matches('^\\d{2}:\\d{2}$') &&
+        data.locationType in ['salon', 'home'] &&
+        isOptionalString(data, 'locationLabel', 160) &&
+        isOptionalString(data, 'paymentMethod', 80) &&
+        isOptionalString(data, 'notes', 300) &&
+        data.status in ['pending', 'confirmed', 'completed', 'cancelled', 'refused'] &&
+        (!( 'statusHistory' in data ) || isBoundedStringList(data.statusHistory, 20)) &&
+        isOptionalBool(data, 'reviewed') &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidReview(data) {
+      return data.bookingId is string && data.bookingId.size() <= 128 &&
+        data.clientId is string && data.clientId.size() <= 128 &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 80 &&
+        data.proId is string && data.proId.size() <= 128 &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        isOptionalString(data, 'comment', 500) &&
+        isOptionalString(data, 'proReply', 500) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSubscription(data) {
+      return data.proId is string && data.proId.size() <= 128 &&
+        data.plan in ['free', 'premium_monthly', 'premium_annual'] &&
+        data.status in ['active', 'expired', 'cancelled'] &&
+        isOptionalString(data, 'expiresAtLabel', 40) &&
+        isOptionalInt(data, 'monthlyPostsUsed', 0, 10000) &&
+        isOptionalInt(data, 'monthlyBookingsUsed', 0, 10000) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPayment(data) {
+      return data.proId is string && data.proId.size() <= 128 &&
+        data.proBusinessName is string && data.proBusinessName.size() >= 1 && data.proBusinessName.size() <= 80 &&
+        data.planType in ['premium_monthly', 'premium_annual', 'promo_highlight', 'promo_banner'] &&
+        data.amountKz is int && data.amountKz > 0 && data.amountKz <= 100000000 &&
+        data.referenceCode is string && data.referenceCode.size() >= 3 && data.referenceCode.size() <= 80 &&
+        isOptionalString(data, 'proofNote', 400) &&
+        isOptionalString(data, 'proofUri', 1024) &&
+        isOptionalString(data, 'targetPostId', 128) &&
+        data.status in ['pending', 'in_review', 'approved', 'rejected', 'expired'] &&
+        isOptionalString(data, 'adminNote', 300) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPromotion(data) {
+      return data.ownerId is string && data.ownerId.size() <= 128 &&
+        data.kind in ['post', 'profile', 'banner'] &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 80 &&
+        isOptionalString(data, 'subtitle', 120) &&
+        isOptionalString(data, 'targetId', 128) &&
+        data.priceKz is int && data.priceKz >= 0 && data.priceKz <= 100000000 &&
+        data.durationDays is int && data.durationDays >= 1 && data.durationDays <= 365 &&
+        data.active is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCategoryConfig(data) {
+      return isValidCategory(data.key) &&
+        data.label is string && data.label.size() >= 2 && data.label.size() <= 40 &&
+        isBoundedStringList(data.suggestedServices, 30) &&
+        data.active is bool &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidNotification(data) {
+      return data.senderId is string && data.senderId.size() <= 128 &&
+        data.type in ['booking_new', 'booking_confirmed', 'booking_refused', 'booking_cancelled', 'reminder', 'follower', 'comment', 'like', 'payment', 'subscription', 'moderation'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+        data.body is string && data.body.size() >= 1 && data.body.size() <= 240 &&
+        isOptionalString(data, 'targetId', 128) &&
+        data.read is bool &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidReport(data) {
+      return data.reporterId is string && data.reporterId.size() <= 128 &&
+        data.targetType in ['post', 'comment', 'user'] &&
+        data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+        data.reason is string && data.reason.size() >= 3 && data.reason.size() <= 300 &&
+        data.status in ['pending', 'reviewed', 'resolved', 'dismissed'] &&
+        isOptionalString(data, 'decisionNote', 300) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSettings(data) {
+      return data.platformName is string && data.platformName.size() >= 2 && data.platformName.size() <= 60 &&
+        data.slogan is string && data.slogan.size() >= 2 && data.slogan.size() <= 120 &&
+        data.premiumMonthlyKz is int && data.premiumMonthlyKz >= 0 &&
+        data.premiumAnnualKz is int && data.premiumAnnualKz >= 0 &&
+        isOptionalInt(data, 'highlightWeeklyKz', 0, 10000000) &&
+        isOptionalInt(data, 'bannerMonthlyKz', 0, 10000000) &&
+        data.freeMonthlyPosts is int && data.freeMonthlyPosts >= 1 && data.freeMonthlyPosts <= 500 &&
+        data.freeMaxPhotos is int && data.freeMaxPhotos >= 1 && data.freeMaxPhotos <= 10 &&
+        data.freeMonthlyBookings is int && data.freeMonthlyBookings >= 1 && data.freeMonthlyBookings <= 1000 &&
+        isOptionalInt(data, 'premiumMaxPhotos', 1, 20) &&
+        isOptionalString(data, 'paymentInstructions', 500) &&
+        isOptionalString(data, 'cancellationRules', 500) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAuditLog(data) {
+      return data.adminId is string && data.adminId == request.auth.uid &&
+        data.action is string && data.action.size() >= 2 && data.action.size() <= 80 &&
+        data.targetType is string && data.targetType.size() >= 2 && data.targetType.size() <= 40 &&
+        data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+        isOptionalString(data, 'details', 400) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidRelationMarker(data, targetId) {
+      return data.targetId is string && data.targetId == targetId &&
+        data.targetId.size() <= 128 &&
+        data.keys().hasOnly(['targetId', 'createdAt']) &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    // --- ADMINS ROSTER ---
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    // --- USERS (PRIVATE PII) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId) && isOwner(userId) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'active' &&
+        incoming().keys().hasAll(['userId', 'fullName', 'role', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'fullName', 'email', 'phone', 'role', 'status', 'photoUrl', 'province', 'municipality', 'neighborhood', 'notificationsEnabled', 'acceptedTerms', 'createdAt', 'updatedAt']) &&
+        isValidUserAccount(incoming());
+
+      allow update: if isValidId(userId) && isSignedIn() && isValidUserAccount(incoming()) && (
+        isAdmin() ||
+        (isOwner(userId) &&
+          incoming().userId == existing().userId &&
+          incoming().status == existing().status &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'role', 'photoUrl', 'province', 'municipality', 'neighborhood', 'notificationsEnabled', 'acceptedTerms', 'updatedAt']))
+      );
+
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      // User-scoped relation subcollections (path wildcard ownership)
+      match /likes/{postId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isValidId(postId) && isOwner(userId) && isValidRelationMarker(incoming(), postId);
+        allow delete: if isValidId(postId) && isOwner(userId);
+      }
+
+      match /savedPosts/{postId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isValidId(postId) && isOwner(userId) && isValidRelationMarker(incoming(), postId);
+        allow delete: if isValidId(postId) && isOwner(userId);
+      }
+
+      match /following/{proId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isValidId(proId) && isOwner(userId) && isValidRelationMarker(incoming(), proId);
+        allow delete: if isValidId(proId) && isOwner(userId);
+      }
+
+      match /blockedUsers/{blockedUid} {
+        allow get, list: if isOwner(userId);
+        allow create: if isValidId(blockedUid) && isOwner(userId) && isValidRelationMarker(incoming(), blockedUid);
+        allow delete: if isValidId(blockedUid) && isOwner(userId);
+      }
+
+      match /notifications/{notificationId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isValidId(notificationId) && isSignedIn() &&
+          incoming().senderId == request.auth.uid &&
+          incoming().read == false &&
+          incoming().keys().hasAll(['senderId', 'type', 'title', 'body', 'read', 'createdAt']) &&
+          incoming().keys().hasOnly(['senderId', 'type', 'title', 'body', 'targetId', 'read', 'createdAt']) &&
+          isValidNotification(incoming());
+        allow update: if isValidId(notificationId) && isOwner(userId) &&
+          isValidNotification(incoming()) &&
+          incoming().senderId == existing().senderId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+        allow delete: if isValidId(notificationId) && isOwner(userId);
+      }
+    }
+
+    // --- PROFESSIONAL PROFILES (PUBLIC PORTFOLIO) ---
+    match /professionalProfiles/{proId} {
+      allow get: if isValidId(proId) && isSignedIn() && (
+        isOwner(proId) || isAdmin() || (resource != null && (existing().approvalStatus == 'approved' || existing().ownerId == request.auth.uid))
+      );
+      allow list: if isSignedIn() && (
+        resource.data.approvalStatus == 'approved' || resource.data.ownerId == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isValidId(proId) && isOwner(proId) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().approvalStatus == 'approved' &&
+        (!('premiumActive' in incoming()) || incoming().premiumActive == false) &&
+        (!('featuredActive' in incoming()) || incoming().featuredActive == false) &&
+        incoming().keys().hasAll(['ownerId', 'fullName', 'businessName', 'categories', 'province', 'serviceMode', 'approvalStatus', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['ownerId', 'fullName', 'businessName', 'bio', 'photoUrl', 'coverUrl', 'categories', 'province', 'municipality', 'neighborhood', 'serviceMode', 'addressLabel', 'whatsappNumber', 'showContact', 'workDays', 'openTime', 'closeTime', 'breakStart', 'breakEnd', 'blockedDates', 'approvalStatus', 'premiumActive', 'featuredActive', 'followerCount', 'postCount', 'ratingAvg', 'ratingCount', 'createdAt', 'updatedAt']) &&
+        isValidProfessionalProfile(incoming());
+
+      allow update: if isValidId(proId) && isSignedIn() && isValidProfessionalProfile(incoming()) && (
+        isAdmin() ||
+        (isOwner(proId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().approvalStatus == existing().approvalStatus &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'businessName', 'bio', 'photoUrl', 'coverUrl', 'categories', 'province', 'municipality', 'neighborhood', 'serviceMode', 'addressLabel', 'whatsappNumber', 'showContact', 'workDays', 'openTime', 'closeTime', 'breakStart', 'breakEnd', 'blockedDates', 'postCount', 'updatedAt'])) ||
+        (incoming().diff(existing()).affectedKeys().hasOnly(['followerCount']) &&
+          incoming().followerCount is int &&
+          (incoming().followerCount == existing().followerCount + 1 || incoming().followerCount == existing().followerCount - 1))
+      );
+
+      allow delete: if isValidId(proId) && (isOwner(proId) || isAdmin());
+    }
+
+    // --- SERVICES ---
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId) && isSignedIn() && (
+        isAdmin() || (resource != null && (existing().active == true || existing().ownerId == request.auth.uid))
+      );
+      allow list: if isSignedIn() && (
+        resource.data.active == true || resource.data.ownerId == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isValidId(serviceId) && isSignedIn() &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().keys().hasAll(['ownerId', 'category', 'name', 'priceKz', 'durationMinutes', 'active', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['ownerId', 'category', 'name', 'description', 'priceKz', 'durationMinutes', 'photoUrl', 'active', 'createdAt', 'updatedAt']) &&
+        isValidBeautyService(incoming());
+
+      allow update: if isValidId(serviceId) && isSignedIn() && isValidBeautyService(incoming()) && (
+        isAdmin() ||
+        (existing().ownerId == request.auth.uid &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['category', 'name', 'description', 'priceKz', 'durationMinutes', 'photoUrl', 'active', 'updatedAt']))
+      );
+
+      allow delete: if isValidId(serviceId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // --- WORK POSTS ---
+    match /posts/{postId} {
+      allow get: if isValidId(postId) && isSignedIn() && (
+        isAdmin() || (resource != null && (existing().visibility == 'public' || existing().authorId == request.auth.uid))
+      );
+      allow list: if isSignedIn() && (
+        resource.data.visibility == 'public' || resource.data.authorId == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isValidId(postId) && isSignedIn() &&
+        exists(/databases/$(database)/documents/professionalProfiles/$(request.auth.uid)) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().visibility == 'public' &&
+        (!('sponsored' in incoming()) || incoming().sponsored == false) &&
+        incoming().keys().hasAll(['authorId', 'businessName', 'category', 'caption', 'imageUrls', 'visibility', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['authorId', 'businessName', 'authorPhotoUrl', 'locationLabel', 'category', 'caption', 'imageUrls', 'serviceId', 'serviceName', 'priceKz', 'visibility', 'sponsored', 'highlighted', 'likeCount', 'commentCount', 'viewCount', 'createdAt', 'updatedAt']) &&
+        isValidWorkPost(incoming());
+
+      allow update: if isValidId(postId) && isSignedIn() && isValidWorkPost(incoming()) && (
+        isAdmin() ||
+        (existing().authorId == request.auth.uid &&
+          incoming().authorId == existing().authorId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().visibility == existing().visibility &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['businessName', 'authorPhotoUrl', 'locationLabel', 'category', 'caption', 'imageUrls', 'serviceId', 'serviceName', 'priceKz', 'highlighted', 'updatedAt'])) ||
+        (incoming().diff(existing()).affectedKeys().hasOnly(['likeCount']) &&
+          incoming().likeCount is int &&
+          (incoming().likeCount == existing().likeCount + 1 || incoming().likeCount == existing().likeCount - 1)) ||
+        (incoming().diff(existing()).affectedKeys().hasOnly(['commentCount']) &&
+          incoming().commentCount is int &&
+          (incoming().commentCount == existing().commentCount + 1 || incoming().commentCount == existing().commentCount - 1)) ||
+        (incoming().diff(existing()).affectedKeys().hasOnly(['viewCount']) &&
+          incoming().viewCount is int &&
+          incoming().viewCount == existing().viewCount + 1)
+      );
+
+      allow delete: if isValidId(postId) && (existing().authorId == request.auth.uid || isAdmin());
+
+      match /comments/{commentId} {
+        allow get, list: if isSignedIn();
+        allow create: if isValidId(commentId) && isSignedIn() &&
+          incoming().authorId == request.auth.uid &&
+          incoming().status == 'visible' &&
+          incoming().keys().hasAll(['authorId', 'authorName', 'text', 'status', 'createdAt']) &&
+          incoming().keys().hasOnly(['authorId', 'authorName', 'authorPhotoUrl', 'text', 'replyToId', 'status', 'createdAt']) &&
+          isValidPostComment(incoming());
+        allow update: if isValidId(commentId) && isAdmin() && isValidPostComment(incoming());
+        allow delete: if isValidId(commentId) && (existing().authorId == request.auth.uid || isAdmin());
+      }
+    }
+
+    // --- BOOKINGS ---
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && isSignedIn() && (
+        isAdmin() || (resource != null && request.auth.uid in existing().participantUids)
+      );
+      allow list: if isSignedIn() && (
+        request.auth.uid in resource.data.participantUids || isAdmin()
+      );
+
+      allow create: if isValidId(bookingId) && isSignedIn() &&
+        incoming().clientId == request.auth.uid &&
+        request.auth.uid in incoming().participantUids &&
+        incoming().proId in incoming().participantUids &&
+        incoming().status == 'pending' &&
+        incoming().keys().hasAll(['clientId', 'clientName', 'proId', 'proBusinessName', 'participantUids', 'serviceId', 'serviceName', 'category', 'priceKz', 'durationMinutes', 'dateKey', 'timeSlot', 'locationType', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['clientId', 'clientName', 'proId', 'proBusinessName', 'participantUids', 'serviceId', 'serviceName', 'category', 'priceKz', 'durationMinutes', 'dateKey', 'timeSlot', 'locationType', 'locationLabel', 'paymentMethod', 'notes', 'status', 'statusHistory', 'reviewed', 'createdAt', 'updatedAt']) &&
+        isValidBooking(incoming());
+
+      allow update: if isValidId(bookingId) && isSignedIn() && isValidBooking(incoming()) && (
+        isAdmin() ||
+        (existing().status in ['pending', 'confirmed'] &&
+          existing().clientId == request.auth.uid &&
+          incoming().clientId == existing().clientId &&
+          incoming().proId == existing().proId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().status == 'cancelled' &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'statusHistory', 'updatedAt'])) ||
+        (existing().status in ['pending', 'confirmed'] &&
+          existing().proId == request.auth.uid &&
+          incoming().clientId == existing().clientId &&
+          incoming().proId == existing().proId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().status in ['confirmed', 'refused', 'completed', 'cancelled'] &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'statusHistory', 'updatedAt'])) ||
+        (existing().status == 'completed' &&
+          existing().clientId == request.auth.uid &&
+          incoming().status == 'completed' &&
+          incoming().reviewed == true &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['reviewed', 'updatedAt']))
+      );
+
+      allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    // --- REVIEWS (ONE PER COMPLETED BOOKING) ---
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && isSignedIn();
+      allow list: if isSignedIn() && (resource.data.proId is string);
+
+      allow create: if isValidId(reviewId) && isSignedIn() &&
+        incoming().bookingId == reviewId &&
+        incoming().clientId == request.auth.uid &&
+        incoming().keys().hasAll(['bookingId', 'clientId', 'clientName', 'proId', 'rating', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['bookingId', 'clientId', 'clientName', 'proId', 'rating', 'comment', 'proReply', 'createdAt', 'updatedAt']) &&
+        isValidReview(incoming()) &&
+        exists(/databases/$(database)/documents/bookings/$(reviewId)) &&
+        get(/databases/$(database)/documents/bookings/$(reviewId)).data.clientId == request.auth.uid &&
+        get(/databases/$(database)/documents/bookings/$(reviewId)).data.status == 'completed';
+
+      allow update: if isValidId(reviewId) && isSignedIn() && isValidReview(incoming()) && (
+        isAdmin() ||
+        (existing().proId == request.auth.uid &&
+          incoming().clientId == existing().clientId &&
+          incoming().proId == existing().proId &&
+          incoming().rating == existing().rating &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['proReply', 'updatedAt']))
+      );
+
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    // --- SUBSCRIPTIONS (SERVER/ADMIN AUTHORITATIVE FOR PREMIUM) ---
+    match /subscriptions/{proId} {
+      allow get: if isValidId(proId) && (isOwner(proId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(proId) && isOwner(proId) &&
+        incoming().proId == request.auth.uid &&
+        incoming().plan == 'free' &&
+        incoming().status == 'active' &&
+        incoming().keys().hasAll(['proId', 'plan', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['proId', 'plan', 'status', 'expiresAtLabel', 'monthlyPostsUsed', 'monthlyBookingsUsed', 'createdAt', 'updatedAt']) &&
+        isValidSubscription(incoming());
+
+      allow update: if isValidId(proId) && isAdmin() && isValidSubscription(incoming());
+      allow delete: if isValidId(proId) && isAdmin();
+    }
+
+    // --- PAYMENTS (MANUAL VERIFICATION WORKFLOW) ---
+    match /payments/{paymentId} {
+      allow get: if isValidId(paymentId) && isSignedIn() && (
+        isAdmin() || (resource != null && existing().proId == request.auth.uid)
+      );
+      allow list: if isSignedIn() && (resource.data.proId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(paymentId) && isSignedIn() &&
+        incoming().proId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().keys().hasAll(['proId', 'proBusinessName', 'planType', 'amountKz', 'referenceCode', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['proId', 'proBusinessName', 'planType', 'amountKz', 'referenceCode', 'proofNote', 'proofUri', 'targetPostId', 'status', 'adminNote', 'createdAt', 'updatedAt']) &&
+        isValidPayment(incoming());
+
+      allow update: if isValidId(paymentId) && isAdmin() && isValidPayment(incoming());
+      allow delete: if isValidId(paymentId) && isAdmin();
+    }
+
+    // --- PROMOTIONS ---
+    match /promotions/{promoId} {
+      allow get: if isValidId(promoId) && isSignedIn() && (
+        isAdmin() || (resource != null && (existing().active == true || existing().ownerId == request.auth.uid))
+      );
+      allow list: if isSignedIn() && (resource.data.active == true || resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create, update: if isValidId(promoId) && isAdmin() && isValidPromotion(incoming());
+      allow delete: if isValidId(promoId) && isAdmin();
+    }
+
+    // --- CATEGORIES ---
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create, update: if isValidId(categoryId) && isAdmin() && isValidCategoryConfig(incoming());
+      allow delete: if isValidId(categoryId) && isAdmin();
+    }
+
+    // --- REPORTS ---
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && isSignedIn() && (
+        isAdmin() || (resource != null && existing().reporterId == request.auth.uid)
+      );
+      allow list: if isAdmin();
+
+      allow create: if isValidId(reportId) && isSignedIn() &&
+        incoming().reporterId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().keys().hasAll(['reporterId', 'targetType', 'targetId', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['reporterId', 'targetType', 'targetId', 'reason', 'status', 'decisionNote', 'createdAt', 'updatedAt']) &&
+        isValidReport(incoming());
+
+      allow update: if isValidId(reportId) && isAdmin() && isValidReport(incoming());
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+
+    // --- SETTINGS ---
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create, update: if isValidId(settingId) && isAdmin() && isValidSettings(incoming());
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // --- AUDIT LOGS ---
+    match /auditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+  }
+}

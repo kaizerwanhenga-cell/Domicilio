@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account containing PII, role, and notification preferences. Stored at /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "professional"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "photoUrl": { "type": "string" },
+        "province": { "type": "string" },
+        "municipality": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "acceptedTerms": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set with FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "fullName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "ProfessionalProfile": {
+      "title": "ProfessionalProfile",
+      "description": "Public portfolio profile of a beauty professional or salon.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "businessName": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "categories": { "type": "array" },
+        "province": { "type": "string" },
+        "municipality": { "type": "string" },
+        "neighborhood": { "type": "string" },
+        "serviceMode": { "type": "string", "enum": ["salon", "home", "both"] },
+        "addressLabel": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "showContact": { "type": "boolean" },
+        "workDays": { "type": "array" },
+        "openTime": { "type": "string" },
+        "closeTime": { "type": "string" },
+        "breakStart": { "type": "string" },
+        "breakEnd": { "type": "string" },
+        "blockedDates": { "type": "array" },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "premiumActive": { "type": "boolean" },
+        "featuredActive": { "type": "boolean" },
+        "followerCount": { "type": "integer" },
+        "postCount": { "type": "integer" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "businessName", "categories", "province", "serviceMode", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "BeautyService": {
+      "title": "BeautyService",
+      "description": "Bookable service offered by a professional.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "category": { "type": "string", "enum": ["MANICURE", "PEDICURE", "BARBEARIA", "CABELEIREIRA"] },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "priceKz": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "photoUrl": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "name", "priceKz", "durationMinutes", "active", "createdAt", "updatedAt"]
+    },
+    "WorkPost": {
+      "title": "WorkPost",
+      "description": "Published beauty work portfolio post linked to a professional and optional service.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "locationLabel": { "type": "string" },
+        "category": { "type": "string", "enum": ["MANICURE", "PEDICURE", "BARBEARIA", "CABELEIREIRA"] },
+        "caption": { "type": "string" },
+        "imageUrls": { "type": "array" },
+        "serviceId": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "priceKz": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public", "hidden", "removed"] },
+        "sponsored": { "type": "boolean" },
+        "highlighted": { "type": "boolean" },
+        "likeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "viewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "businessName", "category", "caption", "imageUrls", "visibility", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment or reply on a WorkPost.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "status": { "type": "string", "enum": ["visible", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "text", "status", "createdAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Service appointment between a client and a professional.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "proId": { "type": "string" },
+        "proBusinessName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "serviceId": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "category": { "type": "string", "enum": ["MANICURE", "PEDICURE", "BARBEARIA", "CABELEIREIRA"] },
+        "priceKz": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "locationType": { "type": "string", "enum": ["salon", "home"] },
+        "locationLabel": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled", "refused"] },
+        "statusHistory": { "type": "array" },
+        "reviewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientName", "proId", "proBusinessName", "participantUids", "serviceId", "serviceName", "category", "priceKz", "durationMinutes", "dateKey", "timeSlot", "locationType", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified post-service review keyed by bookingId.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "proId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "proReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "clientId", "clientName", "proId", "rating", "createdAt", "updatedAt"]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "Authoritative subscription status managed by admins.",
+      "type": "object",
+      "properties": {
+        "proId": { "type": "string" },
+        "plan": { "type": "string", "enum": ["free", "premium_monthly", "premium_annual"] },
+        "status": { "type": "string", "enum": ["active", "expired", "cancelled"] },
+        "expiresAtLabel": { "type": "string" },
+        "monthlyPostsUsed": { "type": "integer" },
+        "monthlyBookingsUsed": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["proId", "plan", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentSubmission": {
+      "title": "PaymentSubmission",
+      "description": "Manual payment proof submitted by a professional for admin verification.",
+      "type": "object",
+      "properties": {
+        "proId": { "type": "string" },
+        "proBusinessName": { "type": "string" },
+        "planType": { "type": "string", "enum": ["premium_monthly", "premium_annual", "promo_highlight", "promo_banner"] },
+        "amountKz": { "type": "integer" },
+        "referenceCode": { "type": "string" },
+        "proofNote": { "type": "string" },
+        "proofUri": { "type": "string" },
+        "targetPostId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in_review", "approved", "rejected", "expired"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["proId", "proBusinessName", "planType", "amountKz", "referenceCode", "status", "createdAt", "updatedAt"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Sponsored post, highlighted profile, or banner approved by admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["post", "profile", "banner"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "targetId": { "type": "string" },
+        "priceKz": { "type": "integer" },
+        "durationDays": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "title", "priceKz", "durationDays", "active", "createdAt", "updatedAt"]
+    },
+    "CategoryConfig": {
+      "title": "CategoryConfig",
+      "description": "Official beauty service category and suggested services.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "enum": ["MANICURE", "PEDICURE", "BARBEARIA", "CABELEIREIRA"] },
+        "label": { "type": "string" },
+        "suggestedServices": { "type": "array" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "label", "suggestedServices", "active", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification stored under /users/{userId}/notifications/{notificationId}.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "type": { "type": "string", "enum": ["booking_new", "booking_confirmed", "booking_refused", "booking_cancelled", "reminder", "follower", "comment", "like", "payment", "subscription", "moderation"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "targetId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "type", "title", "body", "read", "createdAt"]
+    },
+    "ReportRecord": {
+      "title": "ReportRecord",
+      "description": "Moderation report for a post, comment, or user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["post", "comment", "user"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "resolved", "dismissed"] },
+        "decisionNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Admin-configurable prices, limits, payment info, and policies.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string" },
+        "slogan": { "type": "string" },
+        "premiumMonthlyKz": { "type": "integer" },
+        "premiumAnnualKz": { "type": "integer" },
+        "highlightWeeklyKz": { "type": "integer" },
+        "bannerMonthlyKz": { "type": "integer" },
+        "freeMonthlyPosts": { "type": "integer" },
+        "freeMaxPhotos": { "type": "integer" },
+        "freeMonthlyBookings": { "type": "integer" },
+        "premiumMaxPhotos": { "type": "integer" },
+        "paymentInstructions": { "type": "string" },
+        "cancellationRules": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "slogan", "premiumMonthlyKz", "premiumAnnualKz", "freeMonthlyPosts", "freeMaxPhotos", "freeMonthlyBookings", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit record.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "action", "targetType", "targetId", "createdAt"]
+    },
+    "RelationMarker": {
+      "title": "RelationMarker",
+      "description": "Lightweight relation document for likes, savedPosts, following, and blockedUsers.",
+      "type": "object",
+      "properties": {
+        "targetId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account documents"
+    },
+    "/users/{userId}/likes/{postId}": {
+      "schema": { "$ref": "#/entities/RelationMarker" },
+      "description": "Posts liked by user"
+    },
+    "/users/{userId}/savedPosts/{postId}": {
+      "schema": { "$ref": "#/entities/RelationMarker" },
+      "description": "Posts saved by user"
+    },
+    "/users/{userId}/following/{proId}": {
+      "schema": { "$ref": "#/entities/RelationMarker" },
+      "description": "Professionals followed by user"
+    },
+    "/users/{userId}/blockedUsers/{blockedUid}": {
+      "schema": { "$ref": "#/entities/RelationMarker" },
+      "description": "Users blocked by user"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User notifications"
+    },
+    "/professionalProfiles/{proId}": {
+      "schema": { "$ref": "#/entities/ProfessionalProfile" },
+      "description": "Public professional portfolios"
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/BeautyService" },
+      "description": "Bookable beauty services"
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/WorkPost" },
+      "description": "Published beauty work posts"
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments and replies on posts"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Service bookings between clients and professionals"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified post-service reviews keyed by bookingId"
+    },
+    "/subscriptions/{proId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "Authoritative professional subscription records"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentSubmission" },
+      "description": "Manual payment submissions pending admin review"
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Approved promotions and banners"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CategoryConfig" },
+      "description": "Official beauty service categories"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportRecord" },
+      "description": "Moderation reports"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Platform configuration managed by admin"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit logs"
+    }
+  }
+}

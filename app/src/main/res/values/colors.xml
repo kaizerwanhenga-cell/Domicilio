@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tg_white">#FFFFFFFF</color>
+    <color name="tg_burgundy">#FF8B1E2D</color>
+    <color name="tg_burgundy_dark">#FF6E1421</color>
+    <color name="tg_gold">#FFB8860B</color>
+    <color name="tg_surface_alt">#FFF5F5F5</color>
+    <color name="tg_text_primary">#FF222222</color>
+    <color name="tg_text_secondary">#FF737373</color>
+    <color name="tg_border">#FFE8E8E8</color>
+</resources>
